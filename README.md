@@ -2,9 +2,9 @@
 
 Aplikasi web sederhana untuk mencatat dan memantau barang inventaris sekolah. Dibuat sebagai tugas mata kuliah **[isi nama mata kuliah]** dengan bantuan AI, mengikuti panduan prompt dari dosen (peran, konteks, tugas, data dan aturan, format keluaran, batasan) dan dikerjakan secara bertahap.
 
-- **Pengembang:** [isi nama] ([isi NIM])
-- **Dosen pengampu:** [isi nama dosen]
-- **Demo online:** [isi alamat GitHub Pages, contoh: https://namaakun.github.io/nama-repository/]
+- **Pengembang:** [Izzul Hayati Mustavidah] (2530109048])
+- **Dosen pengampu:** [Kukuh Rokhman Hidayat, M.Pd]
+- **Demo online:** [(https://mustavidahvida06-debug.github.io/simsarpras-inventaris-sekolah/)]
 
 > Seluruh data dalam aplikasi adalah **data fiktif**. Nama sekolah (Harapan Bangsa High School), nama guru, dan nama kepala sekolah tidak merujuk pada pihak sebenarnya. Tidak ada data pribadi.
 
