@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>SIMSARPRAS – Inventaris Sekolah</title>
+<meta name="claude:search" content="Aplikasi inventaris sarana dan prasarana sekolah berbahasa Indonesia. Ada halaman login, dashboard ringkasan, formulir input barang, daftar dengan pencarian dan filter, peminjaman barang, riwayat perawatan, tiga peran akun (admin, guru, kepala sekolah), pengajuan peminjaman dengan persetujuan admin, ganti password, halaman bantuan, logo sekolah fiktif, log aktivitas pengguna, kelola akun dan ganti nama akun, pemantauan login, nonaktifkan akun, batas jumlah admin, menu navigasi di bawah, tema biru muda, cadangan data, dan mode gelap. Memakai data fiktif.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eaf6fe;--card:#fff;--tx:#14283a;--mu:#5d7488;--bd:#cfe5f4;--pr:#5cc0f5;--prt:#06283d;--ok:#16a34a;--warn:#d97706;--bad:#dc2626;--okb:#dcfce7;--warnb:#fef3c7;--badb:#fee2e2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--card:#182030;--tx:#e8ecf4;--mu:#9aa6bd;--bd:#2a3550;--pr:#7cd0fa;--prt:#0b1020;--okb:#12341f;--warnb:#3a2c0e;--badb:#3d1717;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1420;--card:#182030;--tx:#e8ecf4;--mu:#9aa6bd;--bd:#2a3550;--pr:#7cd0fa;--prt:#0b1020;--okb:#12341f;--warnb:#3a2c0e;--badb:#3d1717;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.hide{display:none!important}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 12% 8%,color-mix(in srgb,var(--pr) 40%,transparent),transparent 45%),radial-gradient(circle at 88% 92%,color-mix(in srgb,var(--pr) 32%,transparent),transparent 42%),var(--bg)}
+.lbox{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:32px 28px;width:100%;max-width:400px;box-shadow:0 20px 50px color-mix(in srgb,var(--pr) 30%,transparent);animation:up .5s ease}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.lbox{animation:none}}
+.lhead{text-align:center;margin-bottom:6px}.lhead svg{width:92px;height:92px;filter:drop-shadow(0 6px 10px color-mix(in srgb,var(--pr) 50%,transparent))}.lhead h1{letter-spacing:1px;margin:10px 0 6px;font-size:26px}.school{display:inline-block;background:var(--bg);border:1px solid var(--bd);border-radius:99px;padding:3px 14px;font-size:13px;font-weight:700;margin-bottom:8px}.lhead .mu{max-width:290px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:18px;margin:0 0 14px}h3{font-size:15px;margin:0 0 10px}
+.mu{color:var(--mu);font-size:13px}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+input,select{width:100%;padding:9px 11px;border:1px solid var(--bd);border-radius:9px;background:var(--bg)}
+input:focus,select:focus{outline:2px solid var(--pr);outline-offset:1px}
+.btn{border:0;background:var(--pr);color:var(--prt);padding:9px 16px;border-radius:9px;font-weight:600;cursor:pointer}
+.btn.g{background:transparent;color:var(--tx);border:1px solid var(--bd)}.btn.r{background:var(--bad);color:#fff}.btn.s{padding:5px 10px;font-size:13px}
+.pw{position:relative}.pw button{position:absolute;right:6px;top:5px;border:0;background:none;color:var(--mu);cursor:pointer;padding:4px 8px}
+.err{background:var(--badb);color:var(--bad);padding:8px 11px;border-radius:9px;margin-top:12px;font-size:13px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px;padding:10px 16px;flex-wrap:wrap}
+.brand{font-weight:800;display:flex;align-items:center;gap:8px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;justify-content:space-around;gap:2px;background:var(--card);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;border:0;background:none;padding:6px 2px;border-radius:10px;cursor:pointer;color:var(--mu);font-weight:600;font-size:11px}nav button span{font-size:20px;line-height:1.2}
+nav button.on{background:var(--pr);color:var(--prt)}
+.who{text-align:right;line-height:1.2;margin-left:auto}.who b{font-size:14px}
+main{max-width:1050px;margin:0 auto;padding:18px 16px 110px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:16px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px}
+.stat b{display:block;font-size:26px}.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.bar{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px}.bar span:first-child{width:105px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--pr)}.bar .t{flex:1;background:var(--bd);border-radius:6px}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700}
+.Baik{background:var(--okb);color:var(--ok)}.RusakRingan{background:var(--warnb);color:var(--warn)}.RusakBerat{background:var(--badb);color:var(--bad)}.Dipinjam{background:var(--warnb);color:var(--warn)}.Menunggu{background:var(--bd);color:var(--tx)}.Ditolak{background:var(--badb);color:var(--bad)}.Dikembalikan{background:var(--okb);color:var(--ok)}
+.alert{background:var(--badb);color:var(--bad);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}th{color:var(--mu);font-size:12px;text-transform:uppercase}
+.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.bar2{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.bar2>*{flex:1;min-width:130px}
+.ov{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:20px;z-index:20}
+.md{background:var(--card);border-radius:14px;padding:20px;max-width:520px;width:100%}
+textarea{width:100%;height:200px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);padding:8px;font:12px monospace}
+.ok{background:var(--okb);color:var(--ok);padding:8px 11px;border-radius:9px;margin-top:12px;font-size:13px}
+.empty{text-align:center;padding:24px;color:var(--mu)}details{border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin-bottom:8px}summary{cursor:pointer;font-weight:600}
+@media print{header,.bar2,.act{display:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#5cc0f5"/><circle cx="32" cy="32" r="27" fill="none" stroke="#fff" stroke-width="2"/><path d="M14 42c6-3 12-3 18 1 6-4 12-4 18-1V28c-6-3-12-3-18 1-6-4-12-4-18-1z" fill="#fff"/><path d="M32 29v14" stroke="#5cc0f5" stroke-width="2"/><path d="M34 10a8 8 0 1 0 0 16 6.4 6.4 0 1 1 0-16z" fill="#06283d"/><path d="M43 14l1.2 2.8 3 .3-2.3 2 .7 3-2.6-1.6-2.6 1.6.7-3-2.3-2 3-.3z" fill="#06283d"/><path d="M22 50h20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></symbol></svg>
+<section id="login">
+ <form class="lbox" onsubmit="return doLogin(event)">
+  <div class="lhead"><svg role="img" aria-label="Logo Harapan Bangsa High School"><use href="#lg"/></svg><h1>SIMSARPRAS</h1><div class="school">Harapan Bangsa High School</div>
+  <div class="mu">Sistem Informasi Inventaris Sarana dan Prasarana<br>(sekolah fiktif untuk tugas)</div></div>
+  <label for="u">Nama akun</label><input id="u" autocomplete="username" placeholder="Masukkan nama akun">
+  <label for="p">Kata sandi</label>
+  <div class="pw"><input id="p" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi"><button type="button" onclick="tp()">Lihat</button></div>
+  <div id="lerr"></div>
+  <button class="btn" style="width:100%;margin-top:18px;padding:12px;font-size:16px">Masuk</button>
+  <p class="mu" style="margin:18px 0 0;text-align:center">Masuk dengan akun yang diberikan admin sekolah.</p>
+ </form>
+</section>
+
+<section id="app" class="hide">
+ <header>
+  <div class="brand"><svg width="30" height="30" aria-hidden="true"><use href="#lg"/></svg> SIMSARPRAS</div>
+  <nav id="nav"></nav>
+  <div class="who"><b id="wn">Vida</b><div class="mu" id="wr">Staf Sarana dan Prasarana</div></div>
+  <button class="btn g s" onclick="go('bantuan')" title="Bantuan">❓</button>
+  <button class="btn g s" onclick="theme()" title="Ganti mode">🌓</button>
+  <button class="btn g s" onclick="logout()">Keluar</button>
+ </header>
+ <main id="main"></main>
+</section>
+<div id="modal"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='sarpras_vida_v1',KAT=['Elektronik','Mebel','Alat Olahraga','Buku'],LOK=['Ruang Kelas 1','Perpustakaan','Lab Komputer','Kantor','Gudang'],KON=['Baik','Rusak Ringan','Rusak Berat'];
+const today=()=>new Date().toISOString().slice(0,10);
+const cls=s=>s.replace(' ','');
+const seed=()=>({items:[
+['INV-001','Proyektor Epson','Elektronik','Lab Komputer',3,'Baik','2024-01-15'],
+['INV-002','Laptop Guru','Elektronik','Kantor',5,'Rusak Ringan','2023-08-10'],
+['INV-003','Meja Siswa','Mebel','Ruang Kelas 1',30,'Baik','2022-07-01'],
+['INV-004','Kursi Siswa','Mebel','Ruang Kelas 1',28,'Rusak Ringan','2022-07-01'],
+['INV-005','Bola Basket','Alat Olahraga','Gudang',6,'Baik','2024-03-20'],
+['INV-006','Net Voli','Alat Olahraga','Gudang',2,'Rusak Berat','2021-05-12'],
+['INV-007','Buku Paket IPA','Buku','Perpustakaan',40,'Baik','2025-01-08'],
+['INV-008','Komputer Lab','Elektronik','Lab Komputer',12,'Rusak Berat','2020-09-30']
+].map(a=>({kode:a[0],nama:a[1],kat:a[2],lok:a[3],jml:a[4],kon:a[5],tgl:a[6]})),loans:[],logs:[
+{kode:'INV-002',tgl:'2026-11-20',jenis:'Pemeriksaan',ket:'Baterai mulai menurun'}]});
+let S=null;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.items)S=seed();S.act=S.act||[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const out=k=>S.loans.filter(l=>l.kode==k&&l.status=='Dipinjam').reduce((a,l)=>a+l.jml,0);
+const avail=i=>i.jml-out(i.kode);
+const nextKode=()=>{const n=S.items.map(i=>parseInt(String(i.kode).replace(/\D/g,''))||0);return 'INV-'+String(Math.max(0,...n)+1).padStart(3,'0')};
+const late=l=>l.status=='Dipinjam'&&l.kembali<today();
+let ME=null;const USERS=[{u:'vida',p:'vida2026',r:'admin',nama:'Vida',peran:'Staf Sarana dan Prasarana'},{u:'guru',p:'guru2026',r:'guru',nama:'Bu Sari',peran:'Guru'},{u:'kepsek',p:'kepsek2026',r:'kepsek',nama:'Pak Hadi',peran:'Kepala Sekolah'}];
+const ROLE={admin:['dash','input','list','loan','care','aktivitas','pengaturan','bantuan'],guru:['dash','list','loan','pengaturan','bantuan'],kepsek:['dash','list','loan','care','aktivitas','pengaturan','bantuan']};
+try{const o=JSON.parse(localStorage.getItem('sarpras_users'));if(Array.isArray(o)&&o.length)USERS.splice(0,USERS.length,...o)}catch(e){}
+const saveUsers=()=>{try{localStorage.setItem('sarpras_users',JSON.stringify(USERS))}catch(e){}};
+const PER={admin:'Staf Sarana dan Prasarana',guru:'Guru',kepsek:'Kepala Sekolah'};
+if(!USERS.some(x=>x.main)){const a=USERS.find(x=>x.r=='admin');if(a)a.main=true}
+let CFG={maxAdmin:3,lockAdmin:true};try{Object.assign(CFG,JSON.parse(localStorage.getItem('sarpras_cfg'))||{})}catch(e){}
+const saveCfg=()=>{try{localStorage.setItem('sarpras_cfg',JSON.stringify(CFG))}catch(e){}};
+const nAdm=()=>USERS.filter(x=>x.r=='admin').length;
+const online=x=>x.on&&Date.now()-(x.seen||0)<900000;
+const myLoans=()=>ME.r=='guru'?S.loans.filter(l=>l.nama==ME.nama):S.loans;
+const logAct=(a,d)=>{S.act.push({t:new Date().toISOString(),u:ME?ME.nama:'-',r:ME?ME.r:'-',a,d});if(S.act.length>300)S.act=S.act.slice(-300)};
+const nm=k=>{const i=S.items.find(x=>x.kode==k);return i?i.nama:k};
+const RL={admin:'Admin',guru:'Guru',kepsek:'Kepala Sekolah','-':'Belum login'};let LQ='';
+const can=v=>ME&&ROLE[ME.r].includes(v);
+let view='dash',editing=null,F={q:'',kat:'',lok:'',kon:'',s:'kode',d:1};
+const TABS=[['dash','Beranda','🏠'],['input','Input','➕'],['list','Daftar','📋'],['loan','Pinjam','🤝'],['care','Rawat','🛠️'],['aktivitas','Log','📜'],['pengaturan','Atur','⚙️']];
+
+function tp(){const p=$('#p');p.type=p.type=='password'?'text':'password';}
+function doLogin(e){e.preventDefault();
+ const u=$('#u').value.trim(),p=$('#p').value;
+ if(!u||!p){$('#lerr').innerHTML='<div class="err">Nama akun dan kata sandi wajib diisi.</div>';return false}
+ const ux=USERS.find(x=>x.u===u),le=t=>{ME=null;$('#lerr').innerHTML=`<div class="err">${t}</div>`;return false};
+ if(ux&&ux.lock>Date.now()){logAct('Gagal masuk','Akun terkunci sementara: '+u);save();return le('Terlalu banyak percobaan gagal. Coba lagi dalam 5 menit.')}
+ if(!ux||ux.p!==p){if(ux){ux.fail=(ux.fail||0)+1;if(ux.fail>=5){ux.lock=Date.now()+300000;ux.fail=0}saveUsers()}logAct('Gagal masuk','Akun yang dicoba: '+u);save();return le('Nama akun atau kata sandi salah.')}
+ if(ux.off){logAct('Gagal masuk','Akun dinonaktifkan: '+u);save();return le('Akun ini dinonaktifkan. Hubungi admin sekolah.')}
+ ME=ux;ux.fail=0;ux.last=new Date().toISOString();ux.seen=Date.now();ux.on=true;saveUsers();
+ logAct('Masuk ke aplikasi','Akun '+ME.u);save();$('#wn').textContent=ME.nama;$('#wr').textContent=ME.peran;$('#login').classList.add('hide');$('#app').classList.remove('hide');go('dash');return false}
+function logout(){logAct('Keluar dari aplikasi','');save();if(ME){ME.on=false;saveUsers()}ME=null;$('#app').classList.add('hide');$('#login').classList.remove('hide');$('#u').value='';$('#p').value='';$('#lerr').innerHTML='';}
+function theme(){const r=document.documentElement,d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark';}
+function go(v){if(!can(v))v='dash';if(ME){ME.seen=Date.now();ME.on=true;saveUsers()}view=v;if(v!=='input')editing=null;
+ $('#nav').innerHTML=TABS.filter(t=>can(t[0])).map(t=>`<button class="${t[0]==v?'on':''}" onclick="go('${t[0]}')"><span>${t[2]}</span>${t[1]}</button>`).join('');
+ $('#main').innerHTML=({dash,input,list,loan,care,aktivitas,pengaturan,bantuan})[v]();if(v=='list')rows();scrollTo(0,0)}
+const opts=(a,sel,ph)=>(ph?`<option value="">${ph}</option>`:'')+a.map(x=>`<option ${x==sel?'selected':''}>${esc(x)}</option>`).join('');
+const badge=k=>`<span class="badge ${cls(k)}">${k}</span>`;
+function bars(arr,key){const m=Math.max(1,...arr.map(x=>x[1]));return arr.map(x=>`<div class="bar"><span>${x[0]}</span><div class="t"><i style="width:${x[1]/m*100}%"></i></div><b>${x[1]}</b></div>`).join('')}
+
+function dash(){const I=S.items;
+ if(!I.length)return `<div class="card empty">Belum ada data barang.<br><br><button class="btn" onclick="go('input')">Tambah barang pertama</button></div>`;
+ const unit=I.reduce((a,i)=>a+i.jml,0),c=k=>I.filter(i=>i.kon==k).length,pin=S.loans.filter(l=>l.status=='Dipinjam').length,rb=I.filter(i=>i.kon=='Rusak Berat'),tl=S.loans.filter(late),mt=S.loans.filter(l=>l.status=='Menunggu');
+ return `<h2>Selamat datang, ${esc(ME.nama)} 👋</h2>
+ ${ME.r=='kepsek'?'':`<div class="bar2">${ME.r=='admin'?`<button class="btn" onclick="go('input')">＋ Tambah Barang</button>`:''}<button class="btn g" onclick="go('loan')">Catat Peminjaman</button>${ME.r=='admin'?`<button class="btn g" onclick="go('care')">Catat Perawatan</button>`:''}</div>`}
+ <div class="grid">
+  <div class="stat"><span class="mu">Jenis barang</span><b>${I.length}</b></div>
+  <div class="stat"><span class="mu">Total unit</span><b>${unit}</b></div>
+  <div class="stat"><span class="mu">Kondisi baik</span><b style="color:var(--ok)">${c('Baik')}</b></div>
+  <div class="stat"><span class="mu">Rusak ringan</span><b style="color:var(--warn)">${c('Rusak Ringan')}</b></div>
+  <div class="stat"><span class="mu">Rusak berat</span><b style="color:var(--bad)">${c('Rusak Berat')}</b></div>
+  <div class="stat"><span class="mu">Sedang dipinjam</span><b>${pin}</b></div></div>
+ ${ME.r=='admin'&&mt.length?`<div class="alert" style="background:var(--warnb);color:var(--warn)">📥 <b>${mt.length} pengajuan peminjaman menunggu persetujuan.</b> <b style="cursor:pointer;text-decoration:underline" onclick="go('loan')">Tinjau</b></div>`:''}
+ ${tl.length?`<div class="alert">⏰ <b>Terlambat dikembalikan:</b> ${tl.map(l=>{const i=S.items.find(x=>x.kode==l.kode);return esc(i?i.nama:l.kode)+' ('+esc(l.nama)+')'}).join(', ')}.</div>`:''}
+ ${rb.length?`<div class="alert">⚠️ <b>Perlu penanganan:</b> ${rb.map(i=>esc(i.nama)).join(', ')} berkondisi rusak berat.</div>`:''}
+ <div class="two"><div class="card"><h3>Jumlah barang per kategori</h3>${bars(KAT.map(k=>[k,I.filter(i=>i.kat==k).length]))}</div>
+ <div class="card"><h3>Jumlah barang per kondisi</h3>${bars(KON.map(k=>[k,c(k)]))}</div></div>
+ <div class="two"><div class="card"><h3>5 barang terbaru</h3><div class="wrap"><table><tr><th>Kode</th><th>Nama</th><th>Kondisi</th></tr>${I.slice(-5).reverse().map(i=>`<tr><td>${esc(i.kode)}</td><td>${esc(i.nama)}</td><td>${badge(i.kon)}</td></tr>`).join('')}</table></div></div>
+ <div class="card"><h3>3 perawatan terakhir</h3>${S.logs.length?S.logs.slice(-3).reverse().map(l=>`<p style="margin:6px 0"><b>${esc(l.kode)}</b> · ${esc(l.jenis)} <span class="mu">(${l.tgl})</span><br><span class="mu">${esc(l.ket)}</span></p>`).join(''):'<div class="mu">Belum ada catatan.</div>'}</div></div>`}
+
+function input(){const e=editing?S.items.find(i=>i.kode==editing):{kode:nextKode(),nama:'',kat:'',lok:'',jml:'',kon:'',tgl:today()};
+ return `<div class="card"><h2>${editing?'Edit Barang':'Input Barang'}</h2>
+ <form onsubmit="return saveItem(event)"><div class="row">
+ <div><label>Kode barang</label><input id="f_kode" value="${esc(e.kode)}" placeholder="INV-009" ${editing?'readonly':''}></div>
+ <div><label>Nama barang</label><input id="f_nama" value="${esc(e.nama)}"></div>
+ <div><label>Kategori</label><select id="f_kat">${opts(KAT,e.kat,'Pilih kategori')}</select></div>
+ <div><label>Lokasi</label><select id="f_lok">${opts(LOK,e.lok,'Pilih lokasi')}</select></div>
+ <div><label>Jumlah</label><input id="f_jml" type="number" min="1" value="${e.jml}"></div>
+ <div><label>Kondisi</label><select id="f_kon">${opts(KON,e.kon,'Pilih kondisi')}</select></div>
+ <div><label>Tanggal pengadaan</label><input id="f_tgl" type="date" value="${e.tgl}"></div></div>
+ <div id="ferr"></div><div style="margin-top:16px;display:flex;gap:8px"><button class="btn">${editing?'Simpan Perubahan':'Simpan Barang'}</button>${editing?'<button type="button" class="btn g" onclick="go(\'list\')">Batal</button>':''}</div></form></div>`}
+function saveItem(e){e.preventDefault();
+ const v=id=>$('#f_'+id).value.trim(),d={kode:v('kode'),nama:v('nama'),kat:v('kat'),lok:v('lok'),jml:Number(v('jml')),kon:v('kon'),tgl:v('tgl')};
+ const er=m=>{$('#ferr').innerHTML=`<div class="err">${m}</div>`;return false};
+ if(Object.values(d).some(x=>x===''||x==null))return er('Semua isian wajib diisi.');
+ if(!Number.isInteger(d.jml)||d.jml<1)return er('Jumlah harus berupa angka bulat lebih dari 0.');
+ if(!editing&&S.items.some(i=>i.kode.toLowerCase()==d.kode.toLowerCase()))return er('Kode barang sudah dipakai. Gunakan kode lain.');
+ if(editing){if(d.jml<out(editing))return er('Jumlah tidak boleh kurang dari barang yang sedang dipinjam ('+out(editing)+').');const o=S.items.find(i=>i.kode==editing),ch=Object.keys(d).filter(k=>o[k]!==d[k]).map(k=>k+': '+o[k]+' → '+d[k]).join('; ');S.items=S.items.map(i=>i.kode==editing?d:i);logAct('Mengubah barang',d.kode+' · '+d.nama+(ch?' ('+ch+')':' (tanpa perubahan)'))}else{S.items.push(d);logAct('Menambah barang',d.kode+' · '+d.nama+' ×'+d.jml)}
+ save();const w=editing?'diperbarui':'disimpan';editing=null;go('list');$('#main').insertAdjacentHTML('afterbegin',`<div class="ok">Barang berhasil ${w}.</div>`);return false}
+
+function list(){return `<div class="card"><h2>Daftar Barang</h2><div class="bar2 act">
+ <input placeholder="Cari nama atau kode…" value="${esc(F.q)}" oninput="F.q=this.value;rows()">
+ <select onchange="F.kat=this.value;rows()">${opts(KAT,F.kat,'Semua kategori')}</select>
+ <select onchange="F.lok=this.value;rows()">${opts(LOK,F.lok,'Semua lokasi')}</select>
+ <select onchange="F.kon=this.value;rows()">${opts(KON,F.kon,'Semua kondisi')}</select></div>
+ <div class="wrap"><table><thead><tr><th style="cursor:pointer" onclick="srt('kode')">Kode ↕</th><th style="cursor:pointer" onclick="srt('nama')">Nama ↕</th><th style="cursor:pointer" onclick="srt('kat')">Kategori ↕</th><th style="cursor:pointer" onclick="srt('lok')">Lokasi ↕</th><th style="cursor:pointer" onclick="srt('jml')">Jml ↕</th><th>Tersedia</th><th style="cursor:pointer" onclick="srt('kon')">Kondisi ↕</th><th style="cursor:pointer" onclick="srt('tgl')">Tgl ↕</th><th class="act"></th></tr></thead><tbody id="tb"></tbody></table></div>
+ <div class="act" style="margin-top:12px;display:flex;gap:8px">${ME.r!='guru'?`<button class="btn g s" onclick="csv()">Ekspor CSV</button>`:''}<span class="mu" style="align-self:center">Untuk cetak/PDF: gunakan menu Export di artifact.</span></div></div>`}
+function filt(){const q=F.q.toLowerCase();return S.items.filter(i=>(!q||i.nama.toLowerCase().includes(q)||i.kode.toLowerCase().includes(q))&&(!F.kat||i.kat==F.kat)&&(!F.lok||i.lok==F.lok)&&(!F.kon||i.kon==F.kon)).sort((a,b)=>(a[F.s]>b[F.s]?1:a[F.s]<b[F.s]?-1:0)*F.d)}
+function rows(){const r=filt();$('#tb').innerHTML=r.length?r.map(i=>`<tr><td>${esc(i.kode)}</td><td><b style="cursor:pointer;text-decoration:underline" onclick="detail('${i.kode}')">${esc(i.nama)}</b></td><td>${i.kat}</td><td>${i.lok}</td><td>${i.jml}</td><td>${avail(i)}</td><td>${badge(i.kon)}</td><td>${i.tgl}</td>${ME.r=='admin'?`<td class="act"><button class="btn g s" onclick="edit('${i.kode}')">Edit</button> <button class="btn r s" onclick="askDel('${i.kode}')">Hapus</button></td>`:'<td></td>'}</tr>`).join(''):`<tr><td colspan="9" class="empty">${S.items.length?'Tidak ada barang yang cocok.':'Belum ada data barang.'}</td></tr>`}
+function edit(k){editing=k;view='input';go('input');}
+function srt(k){F.d=F.s==k?-F.d:1;F.s=k;rows()}
+function detail(k){const i=S.items.find(x=>x.kode==k),L=S.loans.filter(l=>l.kode==k),C=S.logs.filter(l=>l.kode==k);
+ modal(`<h3>${esc(i.nama)} <span class="mu">(${i.kode})</span></h3><p>${i.kat} · ${i.lok} · ${i.jml} unit (tersedia ${avail(i)}) · ${badge(i.kon)}<br><span class="mu">Pengadaan ${i.tgl}</span></p><p><b>Riwayat peminjaman</b></p>${L.length?L.map(l=>`<div class="mu">${l.pinjam}: ${esc(l.nama)} (${l.jml}) – ${l.status}</div>`).join(''):'<div class="mu">Belum pernah dipinjam.</div>'}<p><b>Riwayat perawatan</b></p>${C.length?C.map(l=>`<div class="mu">${l.tgl}: ${esc(l.jenis)} – ${esc(l.ket)}</div>`).join(''):'<div class="mu">Belum ada catatan.</div>'}<div style="margin-top:14px"><button class="btn g" onclick="modal()">Tutup</button></div>`)}
+function modal(h){$('#modal').innerHTML=h?`<div class="ov"><div class="md">${h}</div></div>`:''}
+function askDel(k){const i=S.items.find(x=>x.kode==k);modal(`<h3>Hapus barang?</h3><p>“${esc(i.nama)}” (${k}) akan dihapus beserta riwayatnya.</p><div style="display:flex;gap:8px"><button class="btn r" onclick="del('${k}')">Ya, hapus</button><button class="btn g" onclick="modal()">Batal</button></div>`)}
+function del(k){logAct('Menghapus barang',k+' · '+nm(k));S.items=S.items.filter(i=>i.kode!=k);S.loans=S.loans.filter(l=>l.kode!=k);S.logs=S.logs.filter(l=>l.kode!=k);save();modal();go('list')}
+function csv(){const q=s=>'"'+String(s).replace(/"/g,'""')+'"',h=['Kode','Nama','Kategori','Lokasi','Jumlah','Kondisi','Tanggal'];
+ const t=[h.join(',')].concat(filt().map(i=>[i.kode,i.nama,i.kat,i.lok,i.jml,i.kon,i.tgl].map(q).join(','))).join('\n');
+ modal(`<h3>Ekspor CSV</h3><p class="mu">Salin teks ini, tempel di Notepad, simpan sebagai .csv, lalu buka di Excel.</p><textarea id="csvt" readonly>${esc(t)}</textarea><div style="margin-top:10px;display:flex;gap:8px"><button class="btn" onclick="$('#csvt').select();try{document.execCommand('copy')}catch(e){}">Salin</button><button class="btn g" onclick="modal()">Tutup</button></div>`)}
+
+function loan(){const av=S.items.filter(i=>avail(i)>0);
+ return `${ME.r=='kepsek'?'':`<div class="card"><h2>Peminjaman Barang</h2><form onsubmit="return saveLoan(event)"><div class="row">
+ <div><label>Barang</label><select id="l_k">${'<option value="">Pilih barang</option>'+av.map(i=>`<option value="${i.kode}">${esc(i.nama)} (tersedia ${avail(i)})</option>`).join('')}</select></div>
+ <div><label>Nama peminjam (fiktif)</label><input id="l_n" value="${ME.r=='guru'?esc(ME.nama):''}" ${ME.r=='guru'?'readonly':''}></div>
+ <div><label>Jumlah</label><input id="l_j" type="number" min="1"></div>
+ <div><label>Tanggal pinjam</label><input id="l_p" type="date" value="${today()}"></div>
+ <div><label>Rencana kembali</label><input id="l_r" type="date"></div></div>
+ <div id="lerr2"></div><button class="btn" style="margin-top:14px">${ME.r=='admin'?'Catat Peminjaman':'Ajukan Peminjaman'}</button></form></div>`}
+ <div class="card"><h3>Daftar Peminjaman</h3><div class="wrap"><table><tr><th>Barang</th><th>Peminjam</th><th>Jml</th><th>Pinjam</th><th>Kembali</th><th>Status</th><th></th></tr>
+ ${myLoans().length?myLoans().slice().reverse().map(l=>{const i=S.items.find(x=>x.kode==l.kode);return `<tr><td>${esc(i?i.nama:l.kode)}</td><td>${esc(l.nama)}</td><td>${l.jml}</td><td>${l.pinjam}</td><td>${l.kembali}</td><td><span class="badge ${l.status}">${l.status}</span>${late(l)?' <span class="badge RusakBerat">Terlambat</span>':''}${l.alasan?`<div class="mu" style="white-space:normal">${esc(l.alasan)}</div>`:''}</td><td>${l.status=='Menunggu'&&ME.r=='admin'?`<button class="btn s" onclick="appr(${l.id})">Setujui</button> <button class="btn r s" onclick="rej(${l.id})">Tolak</button>`:''}${l.status=='Dipinjam'&&ME.r=='admin'?`<button class="btn g s" onclick="ret(${l.id})">Tandai Dikembalikan</button>`:''}</td></tr>`}).join(''):'<tr><td colspan="7" class="empty">Belum ada peminjaman.</td></tr>'}</table></div></div>`}
+function saveLoan(e){e.preventDefault();const k=$('#l_k').value,n=$('#l_n').value.trim(),j=Number($('#l_j').value),p=$('#l_p').value,r=$('#l_r').value,i=S.items.find(x=>x.kode==k);
+ const er=m=>{$('#lerr2').innerHTML=`<div class="err">${m}</div>`;return false};
+ if(!k||!n||!p||!r||!$('#l_j').value)return er('Semua isian wajib diisi.');
+ if(!Number.isInteger(j)||j<1)return er('Jumlah harus angka bulat lebih dari 0.');
+ if(j>avail(i))return er('Jumlah melebihi stok tersedia ('+avail(i)+').');
+ if(r<p)return er('Tanggal kembali tidak boleh sebelum tanggal pinjam.');
+ S.loans.push({id:Date.now(),kode:k,nama:n,jml:j,pinjam:p,kembali:r,status:ME.r=='admin'?'Dipinjam':'Menunggu'});logAct(ME.r=='admin'?'Mencatat peminjaman':'Mengajukan peminjaman',i.nama+' ×'+j+' oleh '+n);save();go('loan');if(ME.r!='admin')$('#main').insertAdjacentHTML('afterbegin','<div class="ok">Pengajuan terkirim. Menunggu persetujuan admin.</div>');return false}
+function ret(id){const l=S.loans.find(x=>x.id==id);l.status='Dikembalikan';logAct('Menandai dikembalikan',nm(l.kode)+' ×'+l.jml+' dari '+l.nama);save();go('loan')}
+
+function care(){return `${ME.r!='admin'?'':`<div class="card"><h2>Riwayat Perawatan</h2><form onsubmit="return saveCare(event)"><div class="row">
+ <div><label>Barang</label><select id="c_k">${'<option value="">Pilih barang</option>'+S.items.map(i=>`<option value="${i.kode}">${esc(i.nama)} (${i.kode})</option>`).join('')}</select></div>
+ <div><label>Tanggal</label><input id="c_t" type="date" value="${today()}"></div>
+ <div><label>Jenis</label><select id="c_j">${opts(['Pemeriksaan','Perbaikan','Penggantian'])}</select></div>
+ <div><label>Keterangan</label><input id="c_x"></div></div>
+ <div id="cerr"></div><button class="btn" style="margin-top:14px">Simpan Catatan</button></form></div>`}
+ <div class="card"><h3>Semua Catatan</h3><div class="wrap"><table><tr><th>Tanggal</th><th>Barang</th><th>Jenis</th><th>Keterangan</th></tr>
+ ${S.logs.length?S.logs.slice().sort((a,b)=>b.tgl.localeCompare(a.tgl)).map(l=>{const i=S.items.find(x=>x.kode==l.kode);return `<tr><td>${l.tgl}</td><td>${esc(i?i.nama:l.kode)}</td><td>${esc(l.jenis)}</td><td style="white-space:normal">${esc(l.ket)}</td></tr>`}).join(''):'<tr><td colspan="4" class="empty">Belum ada catatan perawatan.</td></tr>'}</table></div></div>`}
+function saveCare(e){e.preventDefault();const k=$('#c_k').value,t=$('#c_t').value,x=$('#c_x').value.trim();
+ if(!k||!t||!x){$('#cerr').innerHTML='<div class="err">Semua isian wajib diisi.</div>';return false}
+ S.logs.push({kode:k,tgl:t,jenis:$('#c_j').value,ket:x});logAct('Mencatat perawatan',nm(k)+' · '+$('#c_j').value+' · '+x);save();go('care');return false}
+function pengaturan(){return `<div class="card"><h2>Profil Akun</h2><p class="mu">Ubah nama akun dan nama tampilan. Konfirmasi dengan password saat ini.</p><form onsubmit="return saveProfile(event)"><div class="row"><div><label>Nama akun</label><input id="pf_u" value="${esc(ME.u)}" autocomplete="off"></div><div><label>Nama tampilan</label><input id="pf_n" value="${esc(ME.nama)}"></div><div><label>Konfirmasi password</label><input id="pf_p" type="password" autocomplete="current-password"></div></div><div id="pfm"></div><button class="btn" style="margin-top:14px">Simpan Profil</button></form></div><div class="card"><h2>Ganti Password</h2><form onsubmit="return chPw(event)"><div class="row"><div><label>Password lama</label><input id="pw0" type="password" autocomplete="current-password"></div><div><label>Password baru (min. 6 karakter)</label><input id="pw1" type="password" autocomplete="new-password"></div><div><label>Ulangi password baru</label><input id="pw2" type="password" autocomplete="new-password"></div></div><div id="pwm"></div><button class="btn" style="margin-top:14px">Simpan Password</button></form></div>${ME.r!='admin'?'':`<div class="card"><h2>Pengaturan dan Data</h2><p class="mu">Data tersimpan di browser ini. Buat cadangan agar tidak hilang.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="bak()">Cadangkan Data</button><button class="btn g" onclick="resto()">Pulihkan Data</button><button class="btn r" onclick="askReset()">Reset ke Data Contoh</button></div></div><div class="card"><h2>Kelola Akun</h2><p class="mu">Tambah akun, ubah peran, reset password, atau hapus akun.</p><div id="ubox">${ulist()}</div><h3 style="margin-top:18px">Tambah akun</h3><form onsubmit="return uAdd(event)"><div class="row"><div><label>Nama akun</label><input id="na_u" placeholder="huruf kecil, angka, _" autocomplete="off"></div><div><label>Nama tampilan</label><input id="na_n"></div><div><label>Peran</label><select id="na_r"><option value="guru">Guru</option><option value="kepsek">Kepala Sekolah</option><option value="admin">Admin</option></select></div><div><label>Password awal (min. 6)</label><input id="na_p" type="password" autocomplete="new-password"></div></div><div id="um"></div><button class="btn" style="margin-top:14px">Tambah Akun</button></form></div><div class="card"><h2>Akses dan Batasan Admin</h2><p class="mu">Admin utama (bertanda “utama”) tidak bisa dihapus, dinonaktifkan, atau diturunkan perannya.</p><div class="row"><div><label>Batas jumlah admin (1–5)</label><input id="cf_m" type="number" min="1" max="5" value="${CFG.maxAdmin}"></div><div><label>Yang boleh mengelola admin lain</label><select id="cf_l"><option value="1" ${CFG.lockAdmin?'selected':''}>Hanya admin utama</option><option value="0" ${CFG.lockAdmin?'':'selected'}>Semua admin</option></select></div></div><div id="cfm"></div><button class="btn" style="margin-top:14px" onclick="saveCfgUi()">Simpan Batasan</button></div><div class="card"><h2>Riwayat Login</h2><p>Sedang masuk sekarang: <b>${USERS.filter(online).map(x=>esc(x.nama)).join(', ')||'tidak ada'}</b></p><p class="mu">Hanya mencatat masuk di browser atau perangkat ini. Akun dikunci 5 menit setelah 5 kali gagal masuk.</p>${lhist()}</div>`}<div class="card"><h3>Tentang</h3><p class="mu">SIMSARPRAS · tugas aplikasi dengan bantuan AI · seluruh data fiktif.</p></div>`}
+function bak(){modal(`<h3>Cadangan Data</h3><p class="mu">Salin teks ini dan simpan di catatan.</p><textarea id="jt" readonly>${esc(JSON.stringify(S))}</textarea><div style="margin-top:10px;display:flex;gap:8px"><button class="btn" onclick="$('#jt').select();try{document.execCommand('copy')}catch(e){}">Salin</button><button class="btn g" onclick="modal()">Tutup</button></div>`)}
+function resto(){modal(`<h3>Pulihkan Data</h3><p class="mu">Tempel teks cadangan di sini.</p><textarea id="jt"></textarea><div id="rerr"></div><div style="margin-top:10px;display:flex;gap:8px"><button class="btn" onclick="doResto()">Pulihkan</button><button class="btn g" onclick="modal()">Batal</button></div>`)}
+function doResto(){try{const d=JSON.parse($('#jt').value);if(!Array.isArray(d.items)||!Array.isArray(d.loans)||!Array.isArray(d.logs))throw 0;S=d;S.act=S.act||[];logAct('Memulihkan data dari cadangan','');save();modal();go('pengaturan')}catch(e){$('#rerr').innerHTML='<div class="err">Teks cadangan tidak valid.</div>'}}
+function askReset(){modal(`<h3>Reset data?</h3><p>Semua data diganti dengan 8 barang contoh.</p><div style="display:flex;gap:8px"><button class="btn r" onclick="resetAll()">Ya, reset</button><button class="btn g" onclick="modal()">Batal</button></div>`)}
+function appr(id){const l=S.loans.find(x=>x.id==id),i=S.items.find(x=>x.kode==l.kode);
+ if(!i||l.jml>avail(i)){modal(`<h3>Tidak bisa disetujui</h3><p>Stok tersedia tidak mencukupi untuk jumlah yang diajukan.</p><button class="btn g" onclick="modal()">Tutup</button>`);return}
+ l.status='Dipinjam';logAct('Menyetujui peminjaman',nm(l.kode)+' ×'+l.jml+' untuk '+l.nama);save();go('loan')}
+function rej(id){modal(`<h3>Tolak pengajuan</h3><label>Alasan (opsional)</label><input id="alasan" placeholder="Contoh: barang sedang dipakai"><div style="margin-top:12px;display:flex;gap:8px"><button class="btn r" onclick="doRej(${id})">Tolak</button><button class="btn g" onclick="modal()">Batal</button></div>`)}
+function doRej(id){const l=S.loans.find(x=>x.id==id);l.status='Ditolak';l.alasan='Alasan: '+($('#alasan').value.trim()||'tidak disebutkan');logAct('Menolak peminjaman',nm(l.kode)+' ×'+l.jml+' oleh '+l.nama+' · '+l.alasan);save();modal();go('loan')}
+function chPw(e){e.preventDefault();const a=$('#pw0').value,b=$('#pw1').value,c=$('#pw2').value,m=(t,k)=>{$('#pwm').innerHTML=`<div class="${k}">${t}</div>`;return false};
+ if(!a||!b||!c)return m('Semua isian wajib diisi.','err');
+ if(a!==ME.p)return m('Password lama salah.','err');
+ if(b.length<6)return m('Password baru minimal 6 karakter.','err');
+ if(b===a)return m('Password baru harus berbeda dari yang lama.','err');
+ if(b!==c)return m('Ulangi password tidak sama.','err');
+ ME.p=b;logAct('Mengganti password','');save();saveUsers();
+ ['pw0','pw1','pw2'].forEach(id=>$('#'+id).value='');return m('Password berhasil diganti. Gunakan password baru saat login berikutnya.','ok')}
+function bantuan(){const r=ME.r,d=(t,b)=>`<details><summary>${t}</summary><div class="mu" style="margin-top:8px">${b}</div></details>`;
+ const role={admin:d('Cara menambah barang','Buka menu <b>Input</b>, isi semua kolom (kode sudah terisi otomatis), lalu tekan Simpan Barang. Edit atau hapus dilakukan dari menu <b>Daftar</b>.')+d('Cara memproses pengajuan guru','Buka menu <b>Pinjam</b>. Pada pengajuan berstatus Menunggu, tekan Setujui atau Tolak (alasan boleh diisi). Saat barang kembali, tekan Tandai Dikembalikan.')+d('Memantau siapa yang masuk','Di menu <b>Atur</b>, tabel Kelola Akun menunjukkan status sesi dan waktu terakhir masuk tiap akun. Bagian Riwayat Login menampilkan masuk, keluar, dan percobaan gagal. Akun yang mencurigakan bisa dinonaktifkan atau dihapus.')+d('Mengelola akun','Di menu <b>Atur</b> bagian Kelola Akun, admin dapat menambah akun, mengubah nama tampilan dan peran, mereset password, atau menghapus akun.')+d('Cadangan data','Buka menu <b>Atur</b> lalu Cadangkan Data. Simpan teksnya di tempat aman, dan pakai Pulihkan Data jika dibutuhkan.'),
+ guru:d('Cara mengajukan peminjaman','Buka menu <b>Pinjam</b>, pilih barang, isi jumlah dan tanggal, lalu tekan Ajukan Peminjaman. Tunggu persetujuan admin. Status dan alasan penolakan terlihat di tabel.')+d('Mencari barang','Di menu <b>Daftar</b>, ketik nama atau kode, atau pakai filter. Klik nama barang untuk melihat detail dan riwayatnya.'),
+ kepsek:d('Membaca dashboard','Kartu di atas menunjukkan total barang dan kondisinya. Kotak merah menandakan barang rusak berat atau peminjaman terlambat.')+d('Memantau perawatan','Menu <b>Rawat</b> menampilkan seluruh riwayat pemeriksaan, perbaikan, dan penggantian. Halaman ini hanya untuk dilihat.')}[r];
+ return `<div class="card"><h2>Bantuan</h2><p class="mu">Panduan singkat untuk peran <b>${esc(ME.peran)}</b>.</p>${role}</div>
+ <div class="card"><h3>Umum</h3>${d('Arti status peminjaman','<b>Menunggu</b>: belum diputuskan admin. <b>Dipinjam</b>: disetujui dan barang sedang dipakai. <b>Dikembalikan</b>: sudah kembali. <b>Ditolak</b>: ditolak admin. <b>Terlambat</b>: melewati tanggal rencana kembali.')}${d('Arti warna kondisi barang','Hijau berarti Baik, kuning berarti Rusak Ringan, merah berarti Rusak Berat.')}${d('Mengubah nama akun','Buka menu <b>Atur</b>, bagian Profil Akun. Isi nama akun baru, nama tampilan, dan konfirmasi dengan password saat ini.')}${d('Cara mengganti password','Buka menu <b>Atur</b>, isi password lama dan password baru, lalu Simpan Password.')}${d('Lupa password atau data hilang','Data tersimpan di browser. Minta admin mereset password lewat menu Atur bagian Kelola Akun. Jika admin yang lupa, menghapus data situs di browser mengembalikan akun awal, tetapi data barang ikut terhapus, jadi cadangkan data lebih dulu.')}${d('Log aktivitas','Admin dan Kepala Sekolah dapat melihat menu <b>Log</b> yang mencatat siapa melakukan apa dan kapan, termasuk percobaan masuk yang gagal.')}${d('Mode gelap','Tekan tombol 🌓 di bagian atas untuk berganti antara mode terang dan gelap.')}</div>`}
+function resetAll(){const a=S.act;S=seed();S.act=a;logAct('Mereset data ke data contoh','');save();modal();go('dash')}
+function lrow(){const q=LQ.toLowerCase(),r=S.act.slice().reverse().filter(a=>!q||(a.u+' '+a.a+' '+a.d).toLowerCase().includes(q)).slice(0,150);
+ return r.length?r.map(a=>`<tr><td>${new Date(a.t).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})}</td><td>${esc(a.u)} <span class="mu">(${RL[a.r]||esc(a.r)})</span></td><td><b>${esc(a.a)}</b></td><td style="white-space:normal;min-width:180px">${esc(a.d)}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">Belum ada aktivitas.</td></tr>'}
+function aktivitas(){return `<div class="card"><h2>Log Aktivitas</h2><p class="mu">Catatan otomatis siapa melakukan apa dan kapan. Log tidak punya tombol edit atau hapus. Menampilkan maksimal 150 catatan terbaru dari ${S.act.length} yang tersimpan.</p><div class="bar2"><input placeholder="Cari pengguna, aksi, atau detail…" value="${esc(LQ)}" oninput="LQ=this.value;$('#lb').innerHTML=lrow()"></div><div class="wrap"><table><thead><tr><th>Waktu</th><th>Pengguna</th><th>Aksi</th><th>Detail</th></tr></thead><tbody id="lb">${lrow()}</tbody></table></div></div>`}
+const nameOk=(n,ex)=>n.length>=2&&n.length<=30&&!USERS.some(x=>x!==ex&&x.nama.toLowerCase()===n.toLowerCase());
+const userOk=(u,ex)=>/^[a-z0-9_]{3,20}$/.test(u)&&!USERS.some(x=>x!==ex&&x.u===u);
+const renameLoans=(a,b)=>{if(a!==b)S.loans.forEach(l=>{if(l.nama===a)l.nama=b})};
+function saveProfile(e){e.preventDefault();const u=$('#pf_u').value.trim().toLowerCase(),n=$('#pf_n').value.trim(),p=$('#pf_p').value,m=(t,k)=>{$('#pfm').innerHTML=`<div class="${k}">${t}</div>`;return false};
+ if(!u||!n||!p)return m('Semua isian wajib diisi.','err');
+ if(p!==ME.p)return m('Password salah.','err');
+ if(!userOk(u,ME))return m('Nama akun harus 3 sampai 20 karakter (huruf kecil, angka, garis bawah) dan belum dipakai.','err');
+ if(!nameOk(n,ME))return m('Nama tampilan harus 2 sampai 30 karakter dan belum dipakai akun lain.','err');
+ const ou=ME.u,on=ME.nama;renameLoans(on,n);ME.u=u;ME.nama=n;
+ logAct('Mengubah profil akun',ou+' → '+u+'; '+on+' → '+n);save();saveUsers();$('#wn').textContent=n;
+ go('pengaturan');$('#main').insertAdjacentHTML('afterbegin','<div class="ok">Profil akun diperbarui.</div>');return false}
+function ulist(){return `<div class="wrap"><table><tr><th>Nama akun</th><th>Nama tampilan</th><th>Peran</th><th>Status</th><th>Terakhir masuk</th><th></th></tr>${USERS.map((x,n)=>`<tr><td>${esc(x.u)}</td><td>${esc(x.nama)}</td><td>${RL[x.r]}${x.main?' · utama':''}</td><td>${statusCell(x)}</td><td>${x.last?fmt(x.last):'Belum pernah'}</td><td><button class="btn g s" onclick="uEdit(${n})">Edit</button> <button class="btn g s" onclick="uPw(${n})">Reset Password</button>${x===ME||x.main?'':` <button class="btn g s" onclick="uOff(${n})">${x.off?'Aktifkan':'Nonaktifkan'}</button> <button class="btn r s" onclick="uDel(${n})">Hapus</button>`}</td></tr>`).join('')}</table></div>`}
+function uAdd(e){e.preventDefault();const u=$('#na_u').value.trim().toLowerCase(),n=$('#na_n').value.trim(),r=$('#na_r').value,p=$('#na_p').value,m=t=>{$('#um').innerHTML=`<div class="err">${t}</div>`;return false};
+ if(!u||!n||!p)return m('Semua isian wajib diisi.');
+ if(!userOk(u))return m('Nama akun harus 3 sampai 20 karakter (huruf kecil, angka, garis bawah) dan belum dipakai.');
+ if(!nameOk(n))return m('Nama tampilan harus 2 sampai 30 karakter dan belum dipakai akun lain.');
+ if(p.length<6)return m('Password awal minimal 6 karakter.');
+ if(r=='admin'){if(nAdm()>=CFG.maxAdmin)return m('Batas jumlah admin ('+CFG.maxAdmin+') sudah tercapai.');if(CFG.lockAdmin&&!ME.main)return m('Hanya admin utama yang boleh menambah admin baru.')}
+ USERS.push({u,p,r,nama:n,peran:PER[r]});logAct('Menambah akun',u+' ('+RL[r]+')');save();saveUsers();
+ go('pengaturan');$('#main').insertAdjacentHTML('afterbegin','<div class="ok">Akun ditambahkan.</div>');return false}
+function uEdit(i){const x=USERS[i];modal(`<h3>Edit akun <span class="mu">${esc(x.u)}</span></h3><label>Nama tampilan</label><input id="m_n" value="${esc(x.nama)}"><label>Peran</label><select id="m_r" ${x===ME?'disabled':''}>${[['admin','Admin'],['guru','Guru'],['kepsek','Kepala Sekolah']].map(a=>`<option value="${a[0]}" ${a[0]==x.r?'selected':''}>${a[1]}</option>`).join('')}</select><div id="merr"></div><div style="margin-top:12px;display:flex;gap:8px"><button class="btn" onclick="uSave(${i})">Simpan</button><button class="btn g" onclick="modal()">Batal</button></div>`)}
+function uSave(i){const x=USERS[i],n=$('#m_n').value.trim(),r=x===ME?x.r:$('#m_r').value,er=t=>{$('#merr').innerHTML=`<div class="err">${t}</div>`};
+ if(!nameOk(n,x))return er('Nama tampilan harus 2 sampai 30 karakter dan belum dipakai akun lain.');
+ if(x.r=='admin'&&r!='admin'&&USERS.filter(y=>y.r=='admin').length<2)return er('Harus ada minimal satu admin.');
+ if(x.main&&r!='admin')return er('Admin utama tidak bisa diturunkan perannya.');
+ if(r=='admin'&&x.r!='admin'){if(nAdm()>=CFG.maxAdmin)return er('Batas jumlah admin ('+CFG.maxAdmin+') sudah tercapai.');if(CFG.lockAdmin&&!ME.main)return er('Hanya admin utama yang boleh mengangkat admin.')}
+ if(x.r=='admin'&&x!==ME&&CFG.lockAdmin&&!ME.main)return er('Hanya admin utama yang boleh mengubah akun admin lain.');
+ renameLoans(x.nama,n);const ch=x.nama+' → '+n+'; '+RL[x.r]+' → '+RL[r];x.nama=n;x.r=r;x.peran=PER[r];if(x===ME)$('#wn').textContent=n;
+ logAct('Mengubah akun',x.u+' ('+ch+')');save();saveUsers();modal();go('pengaturan')}
+function uPw(i){const x=USERS[i];modal(`<h3>Reset password <span class="mu">${esc(x.u)}</span></h3><label>Password baru (min. 6 karakter)</label><input id="m_p" type="password" autocomplete="new-password"><div id="merr"></div><div style="margin-top:12px;display:flex;gap:8px"><button class="btn" onclick="uPwSave(${i})">Simpan</button><button class="btn g" onclick="modal()">Batal</button></div>`)}
+function uPwSave(i){const x=USERS[i],p=$('#m_p').value;if(x.r=='admin'&&x!==ME&&CFG.lockAdmin&&!ME.main){$('#merr').innerHTML='<div class="err">Hanya admin utama yang boleh mereset password admin lain.</div>';return}if(p.length<6){$('#merr').innerHTML='<div class="err">Password minimal 6 karakter.</div>';return}
+ x.p=p;logAct('Mereset password akun',x.u);save();saveUsers();modal();go('pengaturan');$('#main').insertAdjacentHTML('afterbegin','<div class="ok">Password berhasil direset.</div>')}
+function uDel(i){const x=USERS[i];if(x===ME)return;if(x.main||(x.r=='admin'&&CFG.lockAdmin&&!ME.main)){modal(`<h3>Tidak bisa dihapus</h3><p>${x.main?'Admin utama tidak bisa dihapus.':'Hanya admin utama yang boleh menghapus akun admin lain.'}</p><button class="btn g" onclick="modal()">Tutup</button>`);return}
+ if(x.r=='admin'&&USERS.filter(y=>y.r=='admin').length<2){modal(`<h3>Tidak bisa dihapus</h3><p>Harus ada minimal satu admin.</p><button class="btn g" onclick="modal()">Tutup</button>`);return}
+ modal(`<h3>Hapus akun?</h3><p>Akun “${esc(x.u)}” (${esc(x.nama)}) akan dihapus. Riwayat peminjamannya tetap tersimpan.</p><div style="display:flex;gap:8px"><button class="btn r" onclick="uDelOk(${i})">Ya, hapus</button><button class="btn g" onclick="modal()">Batal</button></div>`)}
+function uDelOk(i){const x=USERS[i];USERS.splice(i,1);logAct('Menghapus akun',x.u+' ('+RL[x.r]+')');save();saveUsers();modal();go('pengaturan')}
+const fmt=t=>new Date(t).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'});
+function statusCell(x){return (x.off?'<span class="badge Ditolak">Nonaktif</span>':x.lock>Date.now()?'<span class="badge Menunggu">Terkunci sementara</span>':online(x)?'<span class="badge Dikembalikan">Sedang masuk</span>':'<span class="badge Menunggu">Offline</span>')+(x.fail?` <span class="mu">${x.fail}× gagal</span>`:'')}
+function uOff(i){const x=USERS[i];if(x===ME||x.main)return;
+ if(x.r=='admin'&&CFG.lockAdmin&&!ME.main){modal(`<h3>Tidak bisa diubah</h3><p>Hanya admin utama yang boleh menonaktifkan admin lain.</p><button class="btn g" onclick="modal()">Tutup</button>`);return}
+ x.off=!x.off;x.on=false;x.lock=0;x.fail=0;logAct(x.off?'Menonaktifkan akun':'Mengaktifkan akun',x.u);save();saveUsers();go('pengaturan')}
+function saveCfgUi(){const mx=Number($('#cf_m').value),lk=$('#cf_l').value=='1',m=(t,k)=>{$('#cfm').innerHTML=`<div class="${k}">${t}</div>`};
+ if(CFG.lockAdmin&&!ME.main)return m('Hanya admin utama yang boleh mengubah batasan ini.','err');
+ if(!Number.isInteger(mx)||mx<1||mx>5)return m('Batas jumlah admin harus angka 1 sampai 5.','err');
+ if(mx<nAdm())return m('Saat ini ada '+nAdm()+' admin. Batas tidak boleh lebih kecil dari itu.','err');
+ CFG.maxAdmin=mx;CFG.lockAdmin=lk;saveCfg();logAct('Mengubah batasan admin','Maksimal '+mx+' admin; pengelola admin lain: '+(lk?'hanya admin utama':'semua admin'));save();m('Batasan disimpan.','ok')}
+function lhist(){const r=S.act.filter(a=>['Masuk ke aplikasi','Keluar dari aplikasi','Gagal masuk'].includes(a.a)).slice(-15).reverse();
+ return r.length?`<div class="wrap"><table><tr><th>Waktu</th><th>Aksi</th><th>Pengguna</th></tr>${r.map(a=>`<tr><td>${fmt(a.t)}</td><td><span class="badge ${a.a=='Gagal masuk'?'Ditolak':'Dikembalikan'}">${esc(a.a)}</span></td><td style="white-space:normal">${esc(a.a=='Gagal masuk'?a.d:a.u+' ('+(RL[a.r]||a.r)+')')}</td></tr>`).join('')}</table></div>`:'<div class="mu">Belum ada aktivitas masuk.</div>'}
+</script>
+</body>
+</html>
