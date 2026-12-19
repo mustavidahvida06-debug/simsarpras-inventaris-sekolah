@@ -1,6 +1,6 @@
 # SIMSARPRAS: Sistem Informasi Inventaris Sarana dan Prasarana Sekolah
 
-Aplikasi web sederhana untuk mencatat dan memantau barang inventaris sekolah. Dibuat sebagai tugas mata kuliah **[isi nama mata kuliah]** dengan bantuan AI, mengikuti panduan prompt dari dosen (peran, konteks, tugas, data dan aturan, format keluaran, batasan) dan dikerjakan secara bertahap.
+Aplikasi web sederhana untuk mencatat dan memantau barang inventaris sekolah. Dibuat sebagai tugas mata kuliah **[Aplikasi Komputer Manajemen]** dengan bantuan AI, mengikuti panduan prompt dari dosen (peran, konteks, tugas, data dan aturan, format keluaran, batasan) dan dikerjakan secara bertahap.
 
 - **Pengembang:** [Izzul Hayati Mustavidah] (2530109048])
 - **Dosen pengampu:** [Kukuh Rokhman Hidayat, M.Pd]
